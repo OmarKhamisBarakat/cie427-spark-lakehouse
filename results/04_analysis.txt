@@ -1,0 +1,160 @@
+
+=== KPI definitions ===
+KPI1 Pass rate = (Pass + Pass w/ Conditions) / (Pass + Pass w/ Conditions + Fail)
+KPI2 Conditional-pass share = Pass w/ Conditions / evaluated
+KPI3 Average violations per evaluated inspection
+KPI4 Re-inspection recovery rate = passed re-inspections / evaluated re-inspections
+KPI5 Fail-to-pass recovery = share of failed inspections whose next evaluated visit (same licence) passed, and median days
+
+=== KPI1-3 overall ===
++---------+---------+-----------------+--------------+
+|evaluated|pass_rate|conditional_share|avg_violations|
++---------+---------+-----------------+--------------+
+|   274376|   0.7755|           0.1724|          3.75|
++---------+---------+-----------------+--------------+
+
+=== KPI4 re-inspections ===
++-------------+---------+---------+
+|        visit|evaluated|pass_rate|
++-------------+---------+---------+
+|  first/other|   213446|   0.7394|
+|re-inspection|    60930|   0.9023|
++-------------+---------+---------+
+
+=== KPI5 fail-to-pass recovery ===
++-------------+--------------+---------------+-------------------+
+|failed_visits|with_follow_up|recovered_share|median_days_to_pass|
++-------------+--------------+---------------+-------------------+
+|        61354|         59856|         0.8829|                  7|
++-------------+--------------+---------------+-------------------+
+
+=== Outcomes by year ===
++---------------+-----+---------+----+---------+
+|inspection_year| pass|pass_cond|fail|fail_rate|
++---------------+-----+---------+----+---------+
+|           2010|11362|     1425|4499|   0.2603|
+|           2011|11606|     1516|4348|   0.2489|
+|           2012|10842|     1531|3641|   0.2274|
+|           2013|11963|     1755|3349|   0.1962|
+|           2014|12591|     2309|3718|   0.1997|
+|           2015|12125|     2158|3607|   0.2016|
+|           2016|12926|     2634|4297|   0.2164|
+|           2017|12238|     2139|4121|   0.2228|
+|           2018| 6371|     5160|3318|   0.2234|
+|           2019| 4567|     7939|3611|    0.224|
+|           2020| 5736|     3929|2935|   0.2329|
+|           2021| 6918|     3184|3034|    0.231|
+|           2022| 8226|     2503|3552|   0.2487|
+|           2023| 9222|     2354|3835|   0.2488|
+|           2024| 9905|     2606|3481|   0.2177|
+|           2025|10383|     2280|3391|   0.2112|
+|           2026| 8494|     1892|2850|   0.2153|
++---------------+-----+---------+----+---------+
+
+=== Outcomes by risk ===
++---------------+---------+----------+----------+---------+
+|           risk|evaluated|pass_share|cond_share|fail_rate|
++---------------+---------+----------+----------+---------+
+|  Risk 1 (High)|   208924|    0.6053|    0.1762|   0.2185|
+|Risk 2 (Medium)|    47624|    0.5977|    0.1765|   0.2257|
+|   Risk 3 (Low)|    17786|    0.5915|     0.118|   0.2905|
++---------------+---------+----------+----------+---------+
+
+=== Outcomes by facility type (at least 1000 evaluated) ===
++-------------------------------+---------+---------+
+|                  facility_type|evaluated|fail_rate|
++-------------------------------+---------+---------+
+|                         LIQUOR|     1174|   0.3688|
+|           MOBILE FOOD PREPARER|     1193|   0.2783|
+|                  GROCERY STORE|    33039|    0.261|
+|                 LONG TERM CARE|     2322|   0.2472|
+|                         BAKERY|     3951|    0.246|
+|                         SCHOOL|    19343|   0.2236|
+|          DAYCARE (2 - 6 YEARS)|     2847|   0.2234|
+|                     RESTAURANT|   186489|   0.2172|
+|DAYCARE ABOVE AND UNDER 2 YEARS|     3899|   0.1995|
+|                       CATERING|     1573|   0.1863|
+|   CHILDREN'S SERVICES FACILITY|     7477|   0.1814|
++-------------------------------+---------+---------+
+
+=== Highest and lowest fail-rate ZIP codes (at least 1000 evaluated) ===
++-----+---------+---------+
+|  zip|evaluated|fail_rate|
++-----+---------+---------+
+|60619|     5385|   0.2971|
+|60628|     4909|   0.2836|
+|60620|     5220|   0.2824|
+|60651|     3828|   0.2819|
+|60636|     3116|   0.2789|
+|60604|     1682|   0.1546|
+|60601|     4647|   0.1509|
+|60638|     3804|   0.1456|
+|60606|     4289|   0.1418|
+|60666|     3893|   0.1251|
++-----+---------+---------+
+
+=== Outcomes by month ===
++-----+---------+---------+
+|month|evaluated|fail_rate|
++-----+---------+---------+
+|    1|    21678|   0.2238|
+|    2|    20455|   0.2249|
+|    3|    24542|   0.2201|
+|    4|    24189|   0.2237|
+|    5|    25359|   0.2187|
+|    6|    24711|   0.2273|
+|    7|    20846|   0.2327|
+|    8|    24063|   0.2398|
+|    9|    24234|   0.2344|
+|   10|    24798|   0.2285|
+|   11|    20925|   0.2141|
+|   12|    18576|      0.2|
++-----+---------+---------+
+
+=== Most common violations in FAILED inspections, pre-2018-07 ===
++----+----------------------------------------------------------------------+------------------+--------------+
+|code|                                                                 title|failed_inspections|share_of_fails|
++----+----------------------------------------------------------------------+------------------+--------------+
+|  34|FLOORS: CONSTRUCTED PER CODE, CLEANED, GOOD REPAIR, COVING INSTALLE...|             19045|        0.5682|
+|  35|WALLS, CEILINGS, ATTACHED EQUIPMENT CONSTRUCTED PER CODE: GOOD REPA...|             17854|        0.5326|
+|  18|NO EVIDENCE OF RODENT OR INSECT OUTER OPENINGS PROTECTED/RODENT PRO...|             16412|        0.4896|
+|  33|FOOD AND NON-FOOD CONTACT EQUIPMENT UTENSILS CLEAN, FREE OF ABRASIV...|             16202|        0.4834|
+|  38|VENTILATION: ROOMS AND EQUIPMENT VENTED AS REQUIRED: PLUMBING: INST...|             15156|        0.4521|
+|  32|FOOD AND NON-FOOD CONTACT SURFACES PROPERLY DESIGNED, CONSTRUCTED A...|             14499|        0.4325|
+|  41|PREMISES MAINTAINED FREE OF LITTER, UNNECESSARY ARTICLES, CLEANING ...|             10589|        0.3159|
+|  36|LIGHTING: REQUIRED MINIMUM FOOT-CANDLES OF LIGHT PROVIDED, FIXTURES...|              7710|          0.23|
+|  29|                        PREVIOUS MINOR VIOLATION(S) CORRECTED 7-42-090|              5545|        0.1654|
+|  40|    REFRIGERATION AND METAL STEM THERMOMETERS PROVIDED AND CONSPICUOUS|              4624|        0.1379|
++----+----------------------------------------------------------------------+------------------+--------------+
+
+=== Most common violations in FAILED inspections, post-2018-07 ===
++----+----------------------------------------------------------------------+------------------+--------------+
+|code|                                                                 title|failed_inspections|share_of_fails|
++----+----------------------------------------------------------------------+------------------+--------------+
+|  55|                     PHYSICAL FACILITIES INSTALLED, MAINTAINED & CLEAN|             17055|        0.6077|
+|  38|                               INSECTS, RODENTS, & ANIMALS NOT PRESENT|             13281|        0.4732|
+|  10|           ADEQUATE HANDWASHING SINKS PROPERLY SUPPLIED AND ACCESSIBLE|             10785|        0.3843|
+|  49|                                  NON-FOOD/FOOD CONTACT SURFACES CLEAN|              9695|        0.3454|
+|  47|FOOD & NON-FOOD CONTACT SURFACES CLEANABLE, PROPERLY DESIGNED, CONS...|              9236|        0.3291|
+|  51|                           PLUMBING INSTALLED; PROPER BACKFLOW DEVICES|              8475|         0.302|
+|  56|                ADEQUATE VENTILATION & LIGHTING; DESIGNATED AREAS USED|              7040|        0.2508|
+|   5|            PROCEDURES FOR RESPONDING TO VOMITING AND DIARRHEAL EVENTS|              6648|        0.2369|
+|   3|MANAGEMENT, FOOD EMPLOYEE AND CONDITIONAL EMPLOYEE; KNOWLEDGE, RESP...|              6543|        0.2331|
+|  58|                                         ALLERGEN TRAINING AS REQUIRED|              5958|        0.2123|
++----+----------------------------------------------------------------------+------------------+--------------+
+
+=== Violations most associated with failure, post-2018-07 (cited at least 1000 times) ===
++----+----------------------------------------------------------------------+-----+----------+
+|code|                                                                 title|cited|fail_share|
++----+----------------------------------------------------------------------+-----+----------+
+|  59|                      PREVIOUS PRIORITY FOUNDATION VIOLATION CORRECTED| 1887|    0.8951|
+|  50|                         HOT & COLD WATER AVAILABLE; ADEQUATE PRESSURE| 1521|    0.7995|
+|  60|                                     PREVIOUS CORE VIOLATION CORRECTED| 6659|    0.7608|
+|  48|     WAREWASHING FACILITIES: INSTALLED, MAINTAINED & USED; TEST STRIPS| 9133|    0.6872|
+|  38|                               INSECTS, RODENTS, & ANIMALS NOT PRESENT|24067|    0.6838|
+|  54|             GARBAGE & REFUSE PROPERLY DISPOSED; FACILITIES MAINTAINED| 6356|    0.6229|
+|  52|                                SEWAGE & WASTE WATER PROPERLY DISPOSED| 2391|     0.573|
+|  33|PROPER COOLING METHODS USED; ADEQUATE EQUIPMENT FOR TEMPERATURE CON...| 4780|      0.54|
+|  10|           ADEQUATE HANDWASHING SINKS PROPERLY SUPPLIED AND ACCESSIBLE|28959|    0.5157|
+|  21|                                       PROPER HOT HOLDING TEMPERATURES| 1504|     0.512|
++----+----------------------------------------------------------------------+-----+----------+

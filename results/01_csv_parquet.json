@@ -1,0 +1,48 @@
+{
+  "raw_rows": 320014,
+  "date_min": "2010-01-04",
+  "date_max": "2026-12-16",
+  "parquet_write_s": 7.33,
+  "csv_mb": 358.23,
+  "parquet_mb": 114.4,
+  "queries": {
+    "Q1 results per year": {
+      "csv_s": 1.0,
+      "parquet_s": 0.253
+    },
+    "Q2 top facility types by fail rate": {
+      "csv_s": 0.952,
+      "parquet_s": 0.245
+    },
+    "Q3 monthly outcomes in 2025": {
+      "csv_s": 0.928,
+      "parquet_s": 0.109
+    }
+  },
+  "compression": {
+    "uncompressed": {
+      "mb": 292.85,
+      "write_s": 2.279,
+      "q1_s": 0.142,
+      "scan_s": 0.518
+    },
+    "snappy": {
+      "mb": 101.85,
+      "write_s": 2.319,
+      "q1_s": 0.102,
+      "scan_s": 0.948
+    },
+    "gzip": {
+      "mb": 58.37,
+      "write_s": 6.036,
+      "q1_s": 0.126,
+      "scan_s": 0.899
+    },
+    "zstd": {
+      "mb": 51.26,
+      "write_s": 2.541,
+      "q1_s": 0.09,
+      "scan_s": 0.743
+    }
+  }
+}

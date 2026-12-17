@@ -1,0 +1,511 @@
+
+=== Partition pruning ===
+before (unpartitioned table): 0.529s | after (partitioned by inspection_year): 0.538s | ratio 0.98x | identical results: True
+
+--- plan BEFORE: unpartitioned table
+== Physical Plan ==
+* HashAggregate (7)
++- Exchange (6)
+   +- * HashAggregate (5)
+      +- * Project (4)
+         +- * Filter (3)
+            +- * ColumnarToRow (2)
+               +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [2]: [results#1589, inspection_year#1598]
+Batched: true
+Location: PreparedDeltaFileIndex [file:<project>/output/silver_unpartitioned]
+PushedFilters: [IsNotNull(inspection_year), EqualTo(inspection_year,2025)]
+ReadSchema: struct<results:string,inspection_year:int>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [2]: [results#1589, inspection_year#1598]
+
+(3) Filter [codegen id : 1]
+Input [2]: [results#1589, inspection_year#1598]
+Condition : (isnotnull(inspection_year#1598) AND (inspection_year#1598 = 2025))
+
+(4) Project [codegen id : 1]
+Output [1]: [results#1589]
+Input [2]: [results#1589, inspection_year#1598]
+
+(5) HashAggregate [codegen id : 1]
+Input [1]: [results#1589]
+Keys [1]: [results#1589]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#3942L]
+Results [2]: [results#1589, count#3943L]
+
+(6) Exchange
+Input [2]: [results#1589, count#3943L]
+Arguments: hashpartitioning(results#1589, 8), ENSURE_REQUIREMENTS, [plan_id=1274]
+
+(7) HashAggregate [codegen id : 2]
+Input [2]: [results#1589, count#3943L]
+Keys [1]: [results#1589]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#3861L]
+Results [2]: [results#1589, count(1)#3861L AS count#3862L]
+
+--- plan AFTER: partitioned by inspection_year
+== Physical Plan ==
+* HashAggregate (6)
++- Exchange (5)
+   +- * HashAggregate (4)
+      +- * Project (3)
+         +- * ColumnarToRow (2)
+            +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [2]: [results#60, inspection_year#69]
+Batched: true
+Location: PreparedDeltaFileIndex [file:<project>/output/silver]
+PartitionFilters: [isnotnull(inspection_year#69), (inspection_year#69 = 2025)]
+ReadSchema: struct<results:string>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [2]: [results#60, inspection_year#69]
+
+(3) Project [codegen id : 1]
+Output [1]: [results#60]
+Input [2]: [results#60, inspection_year#69]
+
+(4) HashAggregate [codegen id : 1]
+Input [1]: [results#60]
+Keys [1]: [results#60]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#4078L]
+Results [2]: [results#60, count#4079L]
+
+(5) Exchange
+Input [2]: [results#60, count#4079L]
+Arguments: hashpartitioning(results#60, 8), ENSURE_REQUIREMENTS, [plan_id=1346]
+
+(6) HashAggregate [codegen id : 2]
+Input [2]: [results#60, count#4079L]
+Keys [1]: [results#60]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#3966L]
+Results [2]: [results#60, count(1)#3966L AS count#3967L]
+files scanned: unpartitioned 2 of 3 | partitioned 3 of 51
+
+=== Broadcast join ===
+before (sort-merge join): 1.13s | after (broadcast hash join): 0.686s | ratio 1.65x | identical results: True
+
+--- plan BEFORE: sort-merge join
+== Physical Plan ==
+* HashAggregate (15)
++- Exchange (14)
+   +- * HashAggregate (13)
+      +- * Project (12)
+         +- * SortMergeJoin Inner (11)
+            :- * Sort (5)
+            :  +- Exchange (4)
+            :     +- * Filter (3)
+            :        +- * ColumnarToRow (2)
+            :           +- Scan parquet  (1)
+            +- * Sort (10)
+               +- Exchange (9)
+                  +- * Filter (8)
+                     +- * ColumnarToRow (7)
+                        +- Scan parquet  (6)
+
+
+(1) Scan parquet 
+Output [3]: [results#125, code#128, code_era#131]
+Batched: true
+Location: PreparedDeltaFileIndex [file:<project>/output/silver_violations]
+PushedFilters: [IsNotNull(code_era), IsNotNull(code)]
+ReadSchema: struct<results:string,code:int,code_era:string>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [3]: [results#125, code#128, code_era#131]
+
+(3) Filter [codegen id : 1]
+Input [3]: [results#125, code#128, code_era#131]
+Condition : (isnotnull(code_era#131) AND isnotnull(code#128))
+
+(4) Exchange
+Input [3]: [results#125, code#128, code_era#131]
+Arguments: hashpartitioning(code_era#131, code#128, 8), ENSURE_REQUIREMENTS, [plan_id=3932]
+
+(5) Sort [codegen id : 2]
+Input [3]: [results#125, code#128, code_era#131]
+Arguments: [code_era#131 ASC NULLS FIRST, code#128 ASC NULLS FIRST], false, 0
+
+(6) Scan parquet 
+Output [2]: [code_era#6129, code#6130]
+Batched: true
+Location: PreparedDeltaFileIndex [file:<project>/output/dim_violation]
+PushedFilters: [IsNotNull(code_era), IsNotNull(code)]
+ReadSchema: struct<code_era:string,code:int>
+
+(7) ColumnarToRow [codegen id : 3]
+Input [2]: [code_era#6129, code#6130]
+
+(8) Filter [codegen id : 3]
+Input [2]: [code_era#6129, code#6130]
+Condition : (isnotnull(code_era#6129) AND isnotnull(code#6130))
+
+(9) Exchange
+Input [2]: [code_era#6129, code#6130]
+Arguments: hashpartitioning(code_era#6129, code#6130, 8), ENSURE_REQUIREMENTS, [plan_id=3941]
+
+(10) Sort [codegen id : 4]
+Input [2]: [code_era#6129, code#6130]
+Arguments: [code_era#6129 ASC NULLS FIRST, code#6130 ASC NULLS FIRST], false, 0
+
+(11) SortMergeJoin [codegen id : 5]
+Left keys [2]: [code_era#131, code#128]
+Right keys [2]: [code_era#6129, code#6130]
+Join type: Inner
+Join condition: None
+
+(12) Project [codegen id : 5]
+Output [1]: [results#125]
+Input [5]: [results#125, code#128, code_era#131, code_era#6129, code#6130]
+
+(13) HashAggregate [codegen id : 5]
+Input [1]: [results#125]
+Keys [1]: [results#125]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#9599L]
+Results [2]: [results#125, count#9600L]
+
+(14) Exchange
+Input [2]: [results#125, count#9600L]
+Arguments: hashpartitioning(results#125, 8), ENSURE_REQUIREMENTS, [plan_id=3950]
+
+(15) HashAggregate [codegen id : 6]
+Input [2]: [results#125, count#9600L]
+Keys [1]: [results#125]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#9441L]
+Results [2]: [results#125, count(1)#9441L AS count#9442L]
+
+--- plan AFTER: broadcast hash join
+== Physical Plan ==
+* HashAggregate (12)
++- Exchange (11)
+   +- * HashAggregate (10)
+      +- * Project (9)
+         +- * BroadcastHashJoin Inner BuildRight (8)
+            :- * Filter (3)
+            :  +- * ColumnarToRow (2)
+            :     +- Scan parquet  (1)
+            +- BroadcastExchange (7)
+               +- * Filter (6)
+                  +- * ColumnarToRow (5)
+                     +- Scan parquet  (4)
+
+
+(1) Scan parquet 
+Output [3]: [results#125, code#128, code_era#131]
+Batched: true
+Location: PreparedDeltaFileIndex [file:<project>/output/silver_violations]
+PushedFilters: [IsNotNull(code_era), IsNotNull(code)]
+ReadSchema: struct<results:string,code:int,code_era:string>
+
+(2) ColumnarToRow [codegen id : 2]
+Input [3]: [results#125, code#128, code_era#131]
+
+(3) Filter [codegen id : 2]
+Input [3]: [results#125, code#128, code_era#131]
+Condition : (isnotnull(code_era#131) AND isnotnull(code#128))
+
+(4) Scan parquet 
+Output [2]: [code_era#6129, code#6130]
+Batched: true
+Location: PreparedDeltaFileIndex [file:<project>/output/dim_violation]
+PushedFilters: [IsNotNull(code_era), IsNotNull(code)]
+ReadSchema: struct<code_era:string,code:int>
+
+(5) ColumnarToRow [codegen id : 1]
+Input [2]: [code_era#6129, code#6130]
+
+(6) Filter [codegen id : 1]
+Input [2]: [code_era#6129, code#6130]
+Condition : (isnotnull(code_era#6129) AND isnotnull(code#6130))
+
+(7) BroadcastExchange
+Input [2]: [code_era#6129, code#6130]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false], input[1, int, false]),false), [plan_id=4071]
+
+(8) BroadcastHashJoin [codegen id : 2]
+Left keys [2]: [code_era#131, code#128]
+Right keys [2]: [code_era#6129, code#6130]
+Join type: Inner
+Join condition: None
+
+(9) Project [codegen id : 2]
+Output [1]: [results#125]
+Input [5]: [results#125, code#128, code_era#131, code_era#6129, code#6130]
+
+(10) HashAggregate [codegen id : 2]
+Input [1]: [results#125]
+Keys [1]: [results#125]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#9781L]
+Results [2]: [results#125, count#9782L]
+
+(11) Exchange
+Input [2]: [results#125, count#9782L]
+Arguments: hashpartitioning(results#125, 8), ENSURE_REQUIREMENTS, [plan_id=4077]
+
+(12) HashAggregate [codegen id : 3]
+Input [2]: [results#125, count#9782L]
+Keys [1]: [results#125]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#9623L]
+Results [2]: [results#125, count(1)#9623L AS count#9624L]
+
+=== Caching (three aggregations over the same filtered data) ===
+--- plan BEFORE: no cache
+== Physical Plan ==
+* HashAggregate (7)
++- Exchange (6)
+   +- * HashAggregate (5)
+      +- * Project (4)
+         +- * Filter (3)
+            +- * ColumnarToRow (2)
+               +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [3]: [facility_type#52, results#60, inspection_year#69]
+Batched: true
+Location: PreparedDeltaFileIndex [file:<project>/output/silver]
+PushedFilters: [In(results, [Fail,Pass,Pass w/ Conditions])]
+ReadSchema: struct<facility_type:string,results:string>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [3]: [facility_type#52, results#60, inspection_year#69]
+
+(3) Filter [codegen id : 1]
+Input [3]: [facility_type#52, results#60, inspection_year#69]
+Condition : results#60 IN (Pass,Fail,Pass w/ Conditions)
+
+(4) Project [codegen id : 1]
+Output [2]: [facility_type#52, results#60]
+Input [3]: [facility_type#52, results#60, inspection_year#69]
+
+(5) HashAggregate [codegen id : 1]
+Input [2]: [facility_type#52, results#60]
+Keys [2]: [facility_type#52, results#60]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#11847L]
+Results [3]: [facility_type#52, results#60, count#11848L]
+
+(6) Exchange
+Input [3]: [facility_type#52, results#60, count#11848L]
+Arguments: hashpartitioning(facility_type#52, results#60, 8), ENSURE_REQUIREMENTS, [plan_id=5348]
+
+(7) HashAggregate [codegen id : 2]
+Input [3]: [facility_type#52, results#60, count#11848L]
+Keys [2]: [facility_type#52, results#60]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#11745L]
+Results [3]: [facility_type#52, results#60, count(1)#11745L AS count#11746L]
+materialised rows: 274376
+
+--- plan AFTER: cached
+== Physical Plan ==
+* HashAggregate (9)
++- Exchange (8)
+   +- * HashAggregate (7)
+      +- InMemoryTableScan (1)
+            +- InMemoryRelation (2)
+                  +- * Project (6)
+                     +- * Filter (5)
+                        +- * ColumnarToRow (4)
+                           +- Scan parquet  (3)
+
+
+(1) InMemoryTableScan
+Output [2]: [facility_type#52, results#60]
+Arguments: [facility_type#52, results#60]
+
+(2) InMemoryRelation
+Arguments: [facility_type#52, risk#53, results#60, zip#57, inspection_year#69], CachedRDDBuilder(org.apache.spark.sql.execution.columnar.DefaultCachedBatchSerializer@4fe59807,StorageLevel(disk, memory, deserialized, 1 replicas),*(1) Project [facility_type#52, risk#53, results#60, zip#57, inspection_year#69]
++- *(1) Filter results#60 IN (Pass,Fail,Pass w/ Conditions)
+   +- *(1) ColumnarToRow
+      +- FileScan parquet [facility_type#52,risk#53,zip#57,results#60,inspection_year#69] Batched: true, DataFilters: [results#60 IN (Pass,Fail,Pass w/ Conditions)], Format: Parquet, Location: PreparedDeltaFileIndex(1 paths)[file:<project>/output/silver], PartitionFilters: [], PushedFilters: [In(results, [Fail,Pass,Pass w/ Conditions])], ReadSchema: struct<facility_type:string,risk:string,zip:string,results:string>
+,None)
+
+(3) Scan parquet 
+Output [5]: [facility_type#52, risk#53, zip#57, results#60, inspection_year#69]
+Batched: true
+Location: PreparedDeltaFileIndex [file:<project>/output/silver]
+PushedFilters: [In(results, [Fail,Pass,Pass w/ Conditions])]
+ReadSchema: struct<facility_type:string,risk:string,zip:string,results:string>
+
+(4) ColumnarToRow [codegen id : 1]
+Input [5]: [facility_type#52, risk#53, zip#57, results#60, inspection_year#69]
+
+(5) Filter [codegen id : 1]
+Input [5]: [facility_type#52, risk#53, zip#57, results#60, inspection_year#69]
+Condition : results#60 IN (Pass,Fail,Pass w/ Conditions)
+
+(6) Project [codegen id : 1]
+Output [5]: [facility_type#52, risk#53, results#60, zip#57, inspection_year#69]
+Input [5]: [facility_type#52, risk#53, zip#57, results#60, inspection_year#69]
+
+(7) HashAggregate [codegen id : 1]
+Input [2]: [facility_type#52, results#60]
+Keys [2]: [facility_type#52, results#60]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#15079L]
+Results [3]: [facility_type#52, results#60, count#15080L]
+
+(8) Exchange
+Input [3]: [facility_type#52, results#60, count#15080L]
+Arguments: hashpartitioning(facility_type#52, results#60, 8), ENSURE_REQUIREMENTS, [plan_id=5977]
+
+(9) HashAggregate [codegen id : 2]
+Input [3]: [facility_type#52, results#60, count#15080L]
+Keys [2]: [facility_type#52, results#60]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#14979L]
+Results [3]: [facility_type#52, results#60, count(1)#14979L AS count#14980L]
+before (no cache): 1.35s | after (cached): 0.27s | ratio 5.00x
+
+=== Shuffle partitioning ===
+--- plan BEFORE: 200 partitions (default)
+== Physical Plan ==
+* HashAggregate (10)
++- Exchange (9)
+   +- * HashAggregate (8)
+      +- * HashAggregate (7)
+         +- Exchange (6)
+            +- * HashAggregate (5)
+               +- * Project (4)
+                  +- * Filter (3)
+                     +- * ColumnarToRow (2)
+                        +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [2]: [license_no#51L, inspection_year#69]
+Batched: true
+Location: PreparedDeltaFileIndex [file:<project>/output/silver]
+PushedFilters: [IsNotNull(license_no)]
+ReadSchema: struct<license_no:bigint>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [2]: [license_no#51L, inspection_year#69]
+
+(3) Filter [codegen id : 1]
+Input [2]: [license_no#51L, inspection_year#69]
+Condition : isnotnull(license_no#51L)
+
+(4) Project [codegen id : 1]
+Output [1]: [license_no#51L]
+Input [2]: [license_no#51L, inspection_year#69]
+
+(5) HashAggregate [codegen id : 1]
+Input [1]: [license_no#51L]
+Keys [1]: [license_no#51L]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#15230L]
+Results [2]: [license_no#51L, count#15231L]
+
+(6) Exchange
+Input [2]: [license_no#51L, count#15231L]
+Arguments: hashpartitioning(license_no#51L, 200), ENSURE_REQUIREMENTS, [plan_id=6623]
+
+(7) HashAggregate [codegen id : 2]
+Input [2]: [license_no#51L, count#15231L]
+Keys [1]: [license_no#51L]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#15128L]
+Results [1]: [count(1)#15128L AS n#15129L]
+
+(8) HashAggregate [codegen id : 2]
+Input [1]: [n#15129L]
+Keys [1]: [n#15129L]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#15228L]
+Results [2]: [n#15129L, count#15229L]
+
+(9) Exchange
+Input [2]: [n#15129L, count#15229L]
+Arguments: hashpartitioning(n#15129L, 200), ENSURE_REQUIREMENTS, [plan_id=6628]
+
+(10) HashAggregate [codegen id : 3]
+Input [2]: [n#15129L, count#15229L]
+Keys [1]: [n#15129L]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#15134L]
+Results [2]: [n#15129L, count(1)#15134L AS count#15135L]
+
+--- plan AFTER: 8 partitions
+== Physical Plan ==
+* HashAggregate (10)
++- Exchange (9)
+   +- * HashAggregate (8)
+      +- * HashAggregate (7)
+         +- Exchange (6)
+            +- * HashAggregate (5)
+               +- * Project (4)
+                  +- * Filter (3)
+                     +- * ColumnarToRow (2)
+                        +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [2]: [license_no#51L, inspection_year#69]
+Batched: true
+Location: PreparedDeltaFileIndex [file:<project>/output/silver]
+PushedFilters: [IsNotNull(license_no)]
+ReadSchema: struct<license_no:bigint>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [2]: [license_no#51L, inspection_year#69]
+
+(3) Filter [codegen id : 1]
+Input [2]: [license_no#51L, inspection_year#69]
+Condition : isnotnull(license_no#51L)
+
+(4) Project [codegen id : 1]
+Output [1]: [license_no#51L]
+Input [2]: [license_no#51L, inspection_year#69]
+
+(5) HashAggregate [codegen id : 1]
+Input [1]: [license_no#51L]
+Keys [1]: [license_no#51L]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#15230L]
+Results [2]: [license_no#51L, count#15231L]
+
+(6) Exchange
+Input [2]: [license_no#51L, count#15231L]
+Arguments: hashpartitioning(license_no#51L, 8), ENSURE_REQUIREMENTS, [plan_id=7287]
+
+(7) HashAggregate [codegen id : 2]
+Input [2]: [license_no#51L, count#15231L]
+Keys [1]: [license_no#51L]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#15128L]
+Results [1]: [count(1)#15128L AS n#15129L]
+
+(8) HashAggregate [codegen id : 2]
+Input [1]: [n#15129L]
+Keys [1]: [n#15129L]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#15228L]
+Results [2]: [n#15129L, count#15229L]
+
+(9) Exchange
+Input [2]: [n#15129L, count#15229L]
+Arguments: hashpartitioning(n#15129L, 8), ENSURE_REQUIREMENTS, [plan_id=7292]
+
+(10) HashAggregate [codegen id : 3]
+Input [2]: [n#15129L, count#15229L]
+Keys [1]: [n#15129L]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#15134L]
+Results [2]: [n#15129L, count(1)#15134L AS count#15135L]
+before (200 shuffle partitions): 1.697s | after (8): 0.427s | ratio 3.97x

@@ -1,0 +1,469 @@
+{
+  "overall": [
+    {
+      "evaluated": 274376,
+      "pass_rate": 0.7755,
+      "conditional_share": 0.1724,
+      "avg_violations": 3.75
+    }
+  ],
+  "reinspect": [
+    {
+      "visit": "first/other",
+      "evaluated": 213446,
+      "pass_rate": 0.7394
+    },
+    {
+      "visit": "re-inspection",
+      "evaluated": 60930,
+      "pass_rate": 0.9023
+    }
+  ],
+  "recovery": [
+    {
+      "failed_visits": 61354,
+      "with_follow_up": 59856,
+      "recovered_share": 0.8829,
+      "median_days_to_pass": 7
+    }
+  ],
+  "year": [
+    {
+      "inspection_year": 2010,
+      "pass": 11362,
+      "pass_cond": 1425,
+      "fail": 4499,
+      "fail_rate": 0.2603
+    },
+    {
+      "inspection_year": 2011,
+      "pass": 11606,
+      "pass_cond": 1516,
+      "fail": 4348,
+      "fail_rate": 0.2489
+    },
+    {
+      "inspection_year": 2012,
+      "pass": 10842,
+      "pass_cond": 1531,
+      "fail": 3641,
+      "fail_rate": 0.2274
+    },
+    {
+      "inspection_year": 2013,
+      "pass": 11963,
+      "pass_cond": 1755,
+      "fail": 3349,
+      "fail_rate": 0.1962
+    },
+    {
+      "inspection_year": 2014,
+      "pass": 12591,
+      "pass_cond": 2309,
+      "fail": 3718,
+      "fail_rate": 0.1997
+    },
+    {
+      "inspection_year": 2015,
+      "pass": 12125,
+      "pass_cond": 2158,
+      "fail": 3607,
+      "fail_rate": 0.2016
+    },
+    {
+      "inspection_year": 2016,
+      "pass": 12926,
+      "pass_cond": 2634,
+      "fail": 4297,
+      "fail_rate": 0.2164
+    },
+    {
+      "inspection_year": 2017,
+      "pass": 12238,
+      "pass_cond": 2139,
+      "fail": 4121,
+      "fail_rate": 0.2228
+    },
+    {
+      "inspection_year": 2018,
+      "pass": 6371,
+      "pass_cond": 5160,
+      "fail": 3318,
+      "fail_rate": 0.2234
+    },
+    {
+      "inspection_year": 2019,
+      "pass": 4567,
+      "pass_cond": 7939,
+      "fail": 3611,
+      "fail_rate": 0.224
+    },
+    {
+      "inspection_year": 2020,
+      "pass": 5736,
+      "pass_cond": 3929,
+      "fail": 2935,
+      "fail_rate": 0.2329
+    },
+    {
+      "inspection_year": 2021,
+      "pass": 6918,
+      "pass_cond": 3184,
+      "fail": 3034,
+      "fail_rate": 0.231
+    },
+    {
+      "inspection_year": 2022,
+      "pass": 8226,
+      "pass_cond": 2503,
+      "fail": 3552,
+      "fail_rate": 0.2487
+    },
+    {
+      "inspection_year": 2023,
+      "pass": 9222,
+      "pass_cond": 2354,
+      "fail": 3835,
+      "fail_rate": 0.2488
+    },
+    {
+      "inspection_year": 2024,
+      "pass": 9905,
+      "pass_cond": 2606,
+      "fail": 3481,
+      "fail_rate": 0.2177
+    },
+    {
+      "inspection_year": 2025,
+      "pass": 10383,
+      "pass_cond": 2280,
+      "fail": 3391,
+      "fail_rate": 0.2112
+    },
+    {
+      "inspection_year": 2026,
+      "pass": 8494,
+      "pass_cond": 1892,
+      "fail": 2850,
+      "fail_rate": 0.2153
+    }
+  ],
+  "risk": [
+    {
+      "risk": "Risk 1 (High)",
+      "evaluated": 208924,
+      "pass_share": 0.6053,
+      "cond_share": 0.1762,
+      "fail_rate": 0.2185
+    },
+    {
+      "risk": "Risk 2 (Medium)",
+      "evaluated": 47624,
+      "pass_share": 0.5977,
+      "cond_share": 0.1765,
+      "fail_rate": 0.2257
+    },
+    {
+      "risk": "Risk 3 (Low)",
+      "evaluated": 17786,
+      "pass_share": 0.5915,
+      "cond_share": 0.118,
+      "fail_rate": 0.2905
+    }
+  ],
+  "facility": [
+    {
+      "facility_type": "LIQUOR",
+      "evaluated": 1174,
+      "fail_rate": 0.3688
+    },
+    {
+      "facility_type": "MOBILE FOOD PREPARER",
+      "evaluated": 1193,
+      "fail_rate": 0.2783
+    },
+    {
+      "facility_type": "GROCERY STORE",
+      "evaluated": 33039,
+      "fail_rate": 0.261
+    },
+    {
+      "facility_type": "LONG TERM CARE",
+      "evaluated": 2322,
+      "fail_rate": 0.2472
+    },
+    {
+      "facility_type": "BAKERY",
+      "evaluated": 3951,
+      "fail_rate": 0.246
+    },
+    {
+      "facility_type": "SCHOOL",
+      "evaluated": 19343,
+      "fail_rate": 0.2236
+    },
+    {
+      "facility_type": "DAYCARE (2 - 6 YEARS)",
+      "evaluated": 2847,
+      "fail_rate": 0.2234
+    },
+    {
+      "facility_type": "RESTAURANT",
+      "evaluated": 186489,
+      "fail_rate": 0.2172
+    },
+    {
+      "facility_type": "DAYCARE ABOVE AND UNDER 2 YEARS",
+      "evaluated": 3899,
+      "fail_rate": 0.1995
+    },
+    {
+      "facility_type": "CATERING",
+      "evaluated": 1573,
+      "fail_rate": 0.1863
+    },
+    {
+      "facility_type": "CHILDREN'S SERVICES FACILITY",
+      "evaluated": 7477,
+      "fail_rate": 0.1814
+    }
+  ],
+  "zips": [
+    {
+      "zip": "60619",
+      "evaluated": 5385,
+      "fail_rate": 0.2971
+    },
+    {
+      "zip": "60628",
+      "evaluated": 4909,
+      "fail_rate": 0.2836
+    },
+    {
+      "zip": "60620",
+      "evaluated": 5220,
+      "fail_rate": 0.2824
+    },
+    {
+      "zip": "60651",
+      "evaluated": 3828,
+      "fail_rate": 0.2819
+    },
+    {
+      "zip": "60636",
+      "evaluated": 3116,
+      "fail_rate": 0.2789
+    },
+    {
+      "zip": "60604",
+      "evaluated": 1682,
+      "fail_rate": 0.1546
+    },
+    {
+      "zip": "60601",
+      "evaluated": 4647,
+      "fail_rate": 0.1509
+    },
+    {
+      "zip": "60638",
+      "evaluated": 3804,
+      "fail_rate": 0.1456
+    },
+    {
+      "zip": "60606",
+      "evaluated": 4289,
+      "fail_rate": 0.1418
+    },
+    {
+      "zip": "60666",
+      "evaluated": 3893,
+      "fail_rate": 0.1251
+    }
+  ],
+  "month": [
+    {
+      "month": 1,
+      "evaluated": 21678,
+      "fail_rate": 0.2238
+    },
+    {
+      "month": 2,
+      "evaluated": 20455,
+      "fail_rate": 0.2249
+    },
+    {
+      "month": 3,
+      "evaluated": 24542,
+      "fail_rate": 0.2201
+    },
+    {
+      "month": 4,
+      "evaluated": 24189,
+      "fail_rate": 0.2237
+    },
+    {
+      "month": 5,
+      "evaluated": 25359,
+      "fail_rate": 0.2187
+    },
+    {
+      "month": 6,
+      "evaluated": 24711,
+      "fail_rate": 0.2273
+    },
+    {
+      "month": 7,
+      "evaluated": 20846,
+      "fail_rate": 0.2327
+    },
+    {
+      "month": 8,
+      "evaluated": 24063,
+      "fail_rate": 0.2398
+    },
+    {
+      "month": 9,
+      "evaluated": 24234,
+      "fail_rate": 0.2344
+    },
+    {
+      "month": 10,
+      "evaluated": 24798,
+      "fail_rate": 0.2285
+    },
+    {
+      "month": 11,
+      "evaluated": 20925,
+      "fail_rate": 0.2141
+    },
+    {
+      "month": 12,
+      "evaluated": 18576,
+      "fail_rate": 0.2
+    }
+  ],
+  "top_post": [
+    {
+      "code": 55,
+      "title": "PHYSICAL FACILITIES INSTALLED, MAINTAINED & CLEAN",
+      "failed_inspections": 17055,
+      "share_of_fails": 0.6077
+    },
+    {
+      "code": 38,
+      "title": "INSECTS, RODENTS, & ANIMALS NOT PRESENT",
+      "failed_inspections": 13281,
+      "share_of_fails": 0.4732
+    },
+    {
+      "code": 10,
+      "title": "ADEQUATE HANDWASHING SINKS PROPERLY SUPPLIED AND ACCESSIBLE",
+      "failed_inspections": 10785,
+      "share_of_fails": 0.3843
+    },
+    {
+      "code": 49,
+      "title": "NON-FOOD/FOOD CONTACT SURFACES CLEAN",
+      "failed_inspections": 9695,
+      "share_of_fails": 0.3454
+    },
+    {
+      "code": 47,
+      "title": "FOOD & NON-FOOD CONTACT SURFACES CLEANABLE, PROPERLY DESIGNED, CONSTRUCTED & USED",
+      "failed_inspections": 9236,
+      "share_of_fails": 0.3291
+    },
+    {
+      "code": 51,
+      "title": "PLUMBING INSTALLED; PROPER BACKFLOW DEVICES",
+      "failed_inspections": 8475,
+      "share_of_fails": 0.302
+    },
+    {
+      "code": 56,
+      "title": "ADEQUATE VENTILATION & LIGHTING; DESIGNATED AREAS USED",
+      "failed_inspections": 7040,
+      "share_of_fails": 0.2508
+    },
+    {
+      "code": 5,
+      "title": "PROCEDURES FOR RESPONDING TO VOMITING AND DIARRHEAL EVENTS",
+      "failed_inspections": 6648,
+      "share_of_fails": 0.2369
+    },
+    {
+      "code": 3,
+      "title": "MANAGEMENT, FOOD EMPLOYEE AND CONDITIONAL EMPLOYEE; KNOWLEDGE, RESPONSIBILITIES AND REPORTING",
+      "failed_inspections": 6543,
+      "share_of_fails": 0.2331
+    },
+    {
+      "code": 58,
+      "title": "ALLERGEN TRAINING AS REQUIRED",
+      "failed_inspections": 5958,
+      "share_of_fails": 0.2123
+    }
+  ],
+  "assoc": [
+    {
+      "code": 59,
+      "title": "PREVIOUS PRIORITY FOUNDATION VIOLATION CORRECTED",
+      "cited": 1887,
+      "fail_share": 0.8951
+    },
+    {
+      "code": 50,
+      "title": "HOT & COLD WATER AVAILABLE; ADEQUATE PRESSURE",
+      "cited": 1521,
+      "fail_share": 0.7995
+    },
+    {
+      "code": 60,
+      "title": "PREVIOUS CORE VIOLATION CORRECTED",
+      "cited": 6659,
+      "fail_share": 0.7608
+    },
+    {
+      "code": 48,
+      "title": "WAREWASHING FACILITIES: INSTALLED, MAINTAINED & USED; TEST STRIPS",
+      "cited": 9133,
+      "fail_share": 0.6872
+    },
+    {
+      "code": 38,
+      "title": "INSECTS, RODENTS, & ANIMALS NOT PRESENT",
+      "cited": 24067,
+      "fail_share": 0.6838
+    },
+    {
+      "code": 54,
+      "title": "GARBAGE & REFUSE PROPERLY DISPOSED; FACILITIES MAINTAINED",
+      "cited": 6356,
+      "fail_share": 0.6229
+    },
+    {
+      "code": 52,
+      "title": "SEWAGE & WASTE WATER PROPERLY DISPOSED",
+      "cited": 2391,
+      "fail_share": 0.573
+    },
+    {
+      "code": 33,
+      "title": "PROPER COOLING METHODS USED; ADEQUATE EQUIPMENT FOR TEMPERATURE CONTROL",
+      "cited": 4780,
+      "fail_share": 0.54
+    },
+    {
+      "code": 10,
+      "title": "ADEQUATE HANDWASHING SINKS PROPERLY SUPPLIED AND ACCESSIBLE",
+      "cited": 28959,
+      "fail_share": 0.5157
+    },
+    {
+      "code": 21,
+      "title": "PROPER HOT HOLDING TEMPERATURES",
+      "cited": 1504,
+      "fail_share": 0.512
+    }
+  ]
+}

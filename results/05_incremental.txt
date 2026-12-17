@@ -1,0 +1,12 @@
+
+=== Batches ===
+batch1 : inspection_date < '2019-01-01'
+batch2 : inspection_date >= '2019-01-01' AND inspection_date < '2023-01-01'
+batch3 : inspection_date >= '2023-01-01'
+initial load batch1: source 180309 | inserted 180309 | updated 0 | table rows 180309 | duplicate ids 0 | 18.81s | delta v0
+incremental  batch2: source 66956 | inserted 66956 | updated 0 | table rows 247265 | duplicate ids 0 | 7.47s | delta v1
+incremental  batch3: source 72333 | inserted 72333 | updated 0 | table rows 319598 | duplicate ids 0 | 6.71s | delta v2
+RERUN        batch2: source 66956 | inserted 0 | updated 0 | table rows 319598 | duplicate ids 0 | 7.2s | delta v3
+RERUN        batch3: source 72333 | inserted 0 | updated 0 | table rows 319598 | duplicate ids 0 | 7.27s | delta v4
+
+incremental table rows 319598 vs full-rebuild silver rows 319598: equal = True

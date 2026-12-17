@@ -1,0 +1,12 @@
+{
+  "raw_csv": "data/food.csv",
+  "output_dir": "output",
+  "results_dir": "results",
+  "download_url": "https://data.cityofchicago.org/api/v3/views/4ijn-s7e5/export.csv?accessType=DOWNLOAD",
+  "download_date": "2026-12-17",
+  "spark_master": "local[*]",
+  "driver_memory": "4g",
+  "shuffle_partitions": 8,
+  "batch_boundaries": ["2019-01-01", "2023-01-01"],
+  "timing_runs": 3
+}

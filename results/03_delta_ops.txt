@@ -1,0 +1,46 @@
+
+=== Version 0: initial load (inspections before 2026-10-01) ===
+rows: 316986
+
+=== Version 1: APPEND (October 2026) ===
+rows to append: 1165
+rows: 318151
+
+=== Version 2: MERGE (new records plus corrections to existing ones) ===
+source rows: 1472 (1447 new, 25 corrections)
+updated: 25 | inserted: 1447 | rows: 319598
+
+=== Time travel ===
+version 0: 316986 rows | Fail among the 25 corrected ids: 0
+version 1: 318151 rows | Fail among the 25 corrected ids: 25
+version 2: 319598 rows | Fail among the 25 corrected ids: 0
+timestampAsOf 2026-12-17 18:27:20.036000: 318151 rows
+SQL syntax:
++-------+
+|rows_v0|
++-------+
+| 316986|
++-------+
+
+=== Schema evolution (version 3) ===
+append without mergeSchema rejected: [_LEGACY_ERROR_TEMP_DELTA_0007] A schema mismatch detected when writing to the Delta table (Table ID: 7962ef90-9a96-4819-9213-68d8692452ef).
+append with mergeSchema=true accepted. New column present: True
++---------------------+------+
+|          data_source| count|
++---------------------+------+
+|                 NULL|319598|
+|synthetic_schema_demo|   100|
++---------------------+------+
+
+=== Constraints ===
+CHECK valid_result -> bad row rejected: : org.apache.spark.sql.delta.schema.DeltaInvariantViolationException: [DELTA_VIOLATE_CONSTRAINT_WITH_VALUES] CHECK constraint valid_result (results IN ('Pass', 'Fail', 'Pass w/ Conditions', 'Out of Business', 'No Entry',
+CHECK id_present -> bad row rejected: : org.apache.spark.sql.delta.schema.DeltaInvariantViolationException: [DELTA_VIOLATE_CONSTRAINT_WITH_VALUES] CHECK constraint id_present (inspection_id IS NOT NULL) violated by row with values:
+row count unchanged: True
+
+=== Table history ===
+v0 | 2026-12-17 18:27:15.896000 | WRITE                    | {'numOutputRows': '316986', 'numFiles': '36'}
+v1 | 2026-12-17 18:27:20.036000 | WRITE                    | {'numOutputRows': '1165', 'numFiles': '2'}
+v2 | 2026-12-17 18:27:28.644000 | MERGE                    | {'numOutputRows': '2612', 'numTargetRowsInserted': '1447', 'numTargetRowsUpdated': '25'}
+v3 | 2026-12-17 18:27:41.968000 | WRITE                    | {'numOutputRows': '100', 'numFiles': '1'}
+v4 | 2026-12-17 18:27:44.460000 | ADD CONSTRAINT           | {}
+v5 | 2026-12-17 18:27:46.268000 | ADD CONSTRAINT           | {}

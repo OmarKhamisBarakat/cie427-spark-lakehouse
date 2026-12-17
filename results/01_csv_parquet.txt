@@ -1,0 +1,158 @@
+
+=== Explicit schema ===
+struct<inspection_id:bigint,dba_name:string,aka_name:string,license_no:bigint,facility_type:string,risk:string,address:string,city:string,state:string,zip:string,inspection_date:date,inspection_type:string,results:string,violations:string,latitude:double,longitude:double,location:string>
+rows read from CSV: 320014
+date range: 2010-01-04 to 2026-12-16 | null ids: 0 | null/unparsed dates: 0 | download date: 2026-12-17
+
+=== Storage ===
+CSV: 358.23 MB | Parquet (snappy, partitioned by inspection_year): 114.4 MB | ratio 3.1x
+
+=== Query timings (median seconds) ===
+Q1 results per year: CSV 1.0s | Parquet 0.253s | speed-up 4.0x | identical results: True
++---------------+--------------------+-----+
+|inspection_year|             results|count|
++---------------+--------------------+-----+
+|           2010|Business Not Located|   10|
+|           2010|                Fail| 4503|
+|           2010|     Out of Business|  676|
+|           2010|                Pass|11454|
+|           2010|  Pass w/ Conditions| 1425|
+|           2011|Business Not Located|   16|
+|           2011|                Fail| 4355|
+|           2011|     Out of Business| 1147|
+|           2011|                Pass|11713|
+|           2011|  Pass w/ Conditions| 1516|
+|           2012|Business Not Located|   11|
+|           2012|                Fail| 3642|
++---------------+--------------------+-----+
+only showing top 12 rows
+Q2 top facility types by fail rate: CSV 0.952s | Parquet 0.245s | speed-up 3.9x | identical results: True
++---------------------+-----------+---------+
+|        facility_type|inspections|fail_rate|
++---------------------+-----------+---------+
+|            Wholesale|        595|   0.3361|
+|               Liquor|       1392|   0.3111|
+|Mobile Food Dispenser|        969|   0.2735|
+| Mobile Food Preparer|       1337|   0.2498|
+|       Long Term Care|       2464|    0.233|
+|        Grocery Store|      38235|   0.2255|
+|   Daycare Combo 1586|        627|   0.2185|
+|               School|      19901|   0.2173|
+|               Bakery|       4597|   0.2114|
+|Daycare (2 - 6 Years)|       3271|   0.1944|
++---------------------+-----------+---------+
+Q3 monthly outcomes in 2025: CSV 0.928s | Parquet 0.109s | speed-up 8.5x | identical results: True
++-----+------------------+-----+
+|month|           results|count|
++-----+------------------+-----+
+|    1|              Fail|  310|
+|    1|          No Entry|   89|
+|    1|         Not Ready|   35|
+|    1|   Out of Business|   87|
+|    1|              Pass|  911|
+|    1|Pass w/ Conditions|  168|
+|    2|              Fail|  281|
+|    2|          No Entry|   93|
+|    2|         Not Ready|   25|
+|    2|   Out of Business|   80|
+|    2|              Pass|  867|
+|    2|Pass w/ Conditions|  160|
++-----+------------------+-----+
+only showing top 12 rows
+
+=== Physical plan: Q3 on CSV ===
+== Physical Plan ==
+AdaptiveSparkPlan (7)
++- HashAggregate (6)
+   +- Exchange (5)
+      +- HashAggregate (4)
+         +- Project (3)
+            +- Filter (2)
+               +- Scan csv  (1)
+
+
+(1) Scan csv 
+Output [2]: [inspection_date#10, results#12]
+Batched: false
+Location: InMemoryFileIndex [file:<project>/data/food.csv]
+PushedFilters: [IsNotNull(inspection_date)]
+ReadSchema: struct<inspection_date:date,results:string>
+
+(2) Filter
+Input [2]: [inspection_date#10, results#12]
+Condition : (isnotnull(inspection_date#10) AND (year(inspection_date#10) = 2025))
+
+(3) Project
+Output [2]: [results#12, month(inspection_date#10) AS _groupingexpression#1314]
+Input [2]: [inspection_date#10, results#12]
+
+(4) HashAggregate
+Input [2]: [results#12, _groupingexpression#1314]
+Keys [2]: [_groupingexpression#1314, results#12]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#1315L]
+Results [3]: [_groupingexpression#1314, results#12, count#1316L]
+
+(5) Exchange
+Input [3]: [_groupingexpression#1314, results#12, count#1316L]
+Arguments: hashpartitioning(_groupingexpression#1314, results#12, 8), ENSURE_REQUIREMENTS, [plan_id=1898]
+
+(6) HashAggregate
+Input [3]: [_groupingexpression#1314, results#12, count#1316L]
+Keys [2]: [_groupingexpression#1314, results#12]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#1309L]
+Results [3]: [_groupingexpression#1314 AS month#1290, results#12, count(1)#1309L AS count#1310L]
+
+(7) AdaptiveSparkPlan
+Output [3]: [month#1290, results#12, count#1310L]
+Arguments: isFinalPlan=false
+
+=== Physical plan: Q3 on Parquet ===
+== Physical Plan ==
+AdaptiveSparkPlan (6)
++- HashAggregate (5)
+   +- Exchange (4)
+      +- HashAggregate (3)
+         +- Project (2)
+            +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [3]: [inspection_date#167, results#169, inspection_year#174]
+Batched: true
+Location: InMemoryFileIndex [file:<project>/output/parquet]
+PartitionFilters: [isnotnull(inspection_year#174), (inspection_year#174 = 2025)]
+ReadSchema: struct<inspection_date:date,results:string>
+
+(2) Project
+Output [2]: [results#169, month(inspection_date#167) AS _groupingexpression#1341]
+Input [3]: [inspection_date#167, results#169, inspection_year#174]
+
+(3) HashAggregate
+Input [2]: [results#169, _groupingexpression#1341]
+Keys [2]: [_groupingexpression#1341, results#169]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#1342L]
+Results [3]: [_groupingexpression#1341, results#169, count#1343L]
+
+(4) Exchange
+Input [3]: [_groupingexpression#1341, results#169, count#1343L]
+Arguments: hashpartitioning(_groupingexpression#1341, results#169, 8), ENSURE_REQUIREMENTS, [plan_id=1913]
+
+(5) HashAggregate
+Input [3]: [_groupingexpression#1341, results#169, count#1343L]
+Keys [2]: [_groupingexpression#1341, results#169]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#1336L]
+Results [3]: [_groupingexpression#1341 AS month#1317, results#169, count(1)#1336L AS count#1337L]
+
+(6) AdaptiveSparkPlan
+Output [3]: [month#1317, results#169, count#1337L]
+Arguments: isFinalPlan=false
+
+=== Compression options ===
+uncompressed  size   292.85 MB | write   2.28s | Q1  0.142s | full scan  0.518s
+snappy        size   101.85 MB | write   2.32s | Q1  0.102s | full scan  0.948s
+gzip          size    58.37 MB | write   6.04s | Q1  0.126s | full scan  0.899s
+zstd          size    51.26 MB | write   2.54s | Q1  0.090s | full scan  0.743s

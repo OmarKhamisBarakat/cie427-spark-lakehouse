@@ -1,0 +1,30 @@
+{
+  "Partition pruning": {
+    "before": "unpartitioned table",
+    "before_s": 0.529,
+    "after": "partitioned by inspection_year",
+    "after_s": 0.538,
+    "files_before": 2,
+    "files_after": 3,
+    "total_before": 3,
+    "total_after": 51
+  },
+  "Broadcast join": {
+    "before": "sort-merge join",
+    "before_s": 1.13,
+    "after": "broadcast hash join",
+    "after_s": 0.686
+  },
+  "Caching": {
+    "before": "no cache",
+    "before_s": 1.35,
+    "after": "cached DataFrame",
+    "after_s": 0.27
+  },
+  "Shuffle partitions": {
+    "before": "200 partitions",
+    "before_s": 1.697,
+    "after": "8 partitions",
+    "after_s": 0.427
+  }
+}

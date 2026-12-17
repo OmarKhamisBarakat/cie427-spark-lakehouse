@@ -1,0 +1,52 @@
+{
+  "bronze_rows": 320014,
+  "silver_rows": 319598,
+  "quarantine_rows": 416,
+  "quarantine_reasons": {
+    "duplicate_record": 391,
+    "non_illinois_address": 25
+  },
+  "violation_rows": 1034578,
+  "dq": [
+    {
+      "check": "inspection_id is unique",
+      "failing": 0,
+      "status": "PASS"
+    },
+    {
+      "check": "inspection_id not null",
+      "failing": 0,
+      "status": "PASS"
+    },
+    {
+      "check": "results in allowed set",
+      "failing": 0,
+      "status": "PASS"
+    },
+    {
+      "check": "risk_level null or 1-3",
+      "failing": 0,
+      "status": "PASS"
+    },
+    {
+      "check": "inspection_date within range",
+      "failing": 0,
+      "status": "PASS"
+    },
+    {
+      "check": "zip null or 5 digits",
+      "failing": 0,
+      "status": "PASS"
+    },
+    {
+      "check": "violation rows reference an inspection",
+      "failing": 0,
+      "status": "PASS"
+    },
+    {
+      "check": "Fail with no recorded violations (warning only)",
+      "failing": 3664,
+      "status": "WARN"
+    }
+  ]
+}

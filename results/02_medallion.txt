@@ -1,0 +1,103 @@
+
+=== Bronze: raw values plus ingestion metadata ===
+bronze rows: 320014
+
+=== Silver: cleaned, typed, deduplicated ===
+silver rows: 319598 | quarantined rows: 416 | bronze = silver + quarantine: True
+Silver schema:
+struct<inspection_id:bigint,dba_name:string,aka_name:string,license_no:bigint,facility_type:string,risk:string,address:string,city:string,state:string,zip:string,inspection_date:date,inspection_type:string,results:string,violations:string,latitude:double,longitude:double,_ingest_ts:timestamp,_source:string,risk_level:int,violation_count:int,has_geo:boolean,inspection_year:int>
+
+=== Quarantine reasons ===
++--------------------+-----+
+|reason              |count|
++--------------------+-----+
+|duplicate_record    |391  |
+|non_illinois_address|25   |
++--------------------+-----+
+
+=== Sample quarantined records ===
++-------------+-------------------------+-------+-----+---------------+------------------+
+|inspection_id|                 dba_name|   city|state|inspection_date|         dq_errors|
++-------------+-------------------------+-------+-----+---------------+------------------+
+|       205359|            AMERICA'S DOG|CHICAGO|   IL|     2010-06-15|[duplicate_record]|
+|      1138370|            AMERICA'S DOG|CHICAGO|   IL|     2012-06-28|[duplicate_record]|
+|       231322|  TRIPLE A SERVICES, INC.|CHICAGO|   IL|     2010-04-12|[duplicate_record]|
+|       580149|ILLINOIS SPORTSERVICE INC|CHICAGO|   IL|     2011-03-28|[duplicate_record]|
+|       580133|ILLINOIS SPORTSERVICE INC|CHICAGO|   IL|     2011-03-28|[duplicate_record]|
++-------------+-------------------------+-------+-----+---------------+------------------+
+only showing top 5 rows
+
+=== Missing values before (bronze) and after (silver) ===
++---------------+------------+------------+
+|         column|bronze_nulls|silver_nulls|
++---------------+------------+------------+
+|       aka_name|        2424|           0|
+|     license_no|          19|         858|
+|  facility_type|        5368|           0|
+|           risk|          88|           0|
+|           city|         185|         185|
+|          state|          76|          27|
+|            zip|          43|          43|
+|inspection_type|           1|           0|
+|     violations|       90510|       90130|
+|       latitude|        1069|        1045|
++---------------+------------+------------+
+
+=== City spelling before and after ===
+distinct city values: bronze 97 -> silver 71
+
+=== Parsed violations ===
+violation rows: 1034578 | unparsed codes: 0
++-------------+----+---------------------------------------------+---------------------------------------------+------------+
+|inspection_id|code|                                        title|                                      comment|    code_era|
++-------------+----+---------------------------------------------+---------------------------------------------+------------+
+|      2595512|  10|ADEQUATE HANDWASHING SINKS PROPERLY SUPPLI...|OBSERVED NO HANDWASHING SIGNAGE AT HANDWAS...|post-2018-07|
+|      2595512|  36|             THERMOMETERS PROVIDED & ACCURATE|OBSERVED NO METAL STEM THERMOMETER ON PREM...|post-2018-07|
+|      2589052|   2|CITY OF CHICAGO FOOD SERVICE SANITATION CE...|OBSERVED NO CITY OF CHICAGO CERTIFIED FOOD...|post-2018-07|
+|      2589052|   3|MANAGEMENT, FOOD EMPLOYEE AND CONDITIONAL ...|OBSERVED NO SIGNED EMPLOYEE HEALTH POLICIE...|post-2018-07|
+|      2589052|  38|      INSECTS, RODENTS, & ANIMALS NOT PRESENT|OBSERVED APPROXIMATELY 50 SMALL RODENT DRO...|post-2018-07|
++-------------+----+---------------------------------------------+---------------------------------------------+------------+
+only showing top 5 rows
+
+=== Data-quality checks on Silver ===
++-----------------------------------------------+------------+------+
+|check                                          |failing_rows|status|
++-----------------------------------------------+------------+------+
+|inspection_id is unique                        |0           |PASS  |
+|inspection_id not null                         |0           |PASS  |
+|results in allowed set                         |0           |PASS  |
+|risk_level null or 1-3                         |0           |PASS  |
+|inspection_date within range                   |0           |PASS  |
+|zip null or 5 digits                           |0           |PASS  |
+|violation rows reference an inspection         |0           |PASS  |
+|Fail with no recorded violations (warning only)|3664        |WARN  |
++-----------------------------------------------+------------+------+
+
+=== Gold tables ===
+gold/yearly_kpis: 17 rows
+gold/outcomes_by_risk: 5 rows
+gold/outcomes_by_facility: 17 rows
+gold/outcomes_by_zip: 58 rows
+gold/outcomes_by_month: 12 rows
+gold/violation_patterns: 110 rows
++---------------+-----------+---------+-----+--------------------+----+---------+---------+--------------+
+|inspection_year|inspections|evaluated| pass|pass_with_conditions|fail|fail_rate|pass_rate|avg_violations|
++---------------+-----------+---------+-----+--------------------+----+---------+---------+--------------+
+|           2010|      17969|    17286|11362|                1425|4499|   0.2603|   0.7397|          3.15|
+|           2011|      18628|    17470|11606|                1516|4348|   0.2489|   0.7511|          3.45|
+|           2012|      18851|    16014|10842|                1531|3641|   0.2274|   0.7726|          3.56|
+|           2013|      20848|    17067|11963|                1755|3349|   0.1962|   0.8038|          3.43|
+|           2014|      21528|    18618|12591|                2309|3718|   0.1997|   0.8003|          3.59|
+|           2015|      20902|    17890|12125|                2158|3607|   0.2016|   0.7984|          3.63|
+|           2016|      22810|    19857|12926|                2634|4297|   0.2164|   0.7836|          3.41|
+|           2017|      21582|    18498|12238|                2139|4121|   0.2228|   0.7772|          3.34|
+|           2018|      17191|    14849| 6371|                5160|3318|   0.2234|   0.7766|          4.41|
+|           2019|      19041|    16117| 4567|                7939|3611|    0.224|    0.776|           5.5|
+|           2020|      15121|    12600| 5736|                3929|2935|   0.2329|   0.7671|          4.32|
+|           2021|      15864|    13136| 6918|                3184|3034|    0.231|    0.769|          4.11|
+|           2022|      16930|    14281| 8226|                2503|3552|   0.2487|   0.7513|          3.81|
+|           2023|      18257|    15411| 9222|                2354|3835|   0.2488|   0.7512|          3.88|
+|           2024|      19222|    15992| 9905|                2606|3481|   0.2177|   0.7823|          3.76|
+|           2025|      19197|    16054|10383|                2280|3391|   0.2112|   0.7888|          3.53|
+|           2026|      15657|    13236| 8494|                1892|2850|   0.2153|   0.7847|          3.35|
++---------------+-----------+---------+-----+--------------------+----+---------+---------+--------------+
